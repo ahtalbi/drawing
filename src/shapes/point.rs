@@ -1,4 +1,4 @@
-use super::traits::Drawable;
+use super::traits::{Displayable, Drawable};
 use rand::Rng;
 use raster::{Color, Image};
 
@@ -24,7 +24,7 @@ impl Point {
 
 impl Drawable for Point {
     fn draw(&self, image: &mut Image) {
-        image.set_pixel(self.x, self.y, self.color()).unwrap();
+        image.display(self.x, self.y, self.color());
     }
 
     fn color(&self) -> Color {

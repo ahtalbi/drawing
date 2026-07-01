@@ -1,5 +1,5 @@
 use super::point::Point;
-use super::traits::Drawable;
+use super::traits::{Displayable, Drawable};
 use rand::Rng;
 use raster::{Color, Image};
 
@@ -60,7 +60,7 @@ impl Line {
 impl Drawable for Line {
     fn draw(&self, image: &mut Image) {
         for point in self.dda() {
-            image.set_pixel(point.x, point.y, self.color.clone()).unwrap();
+            image.display(point.x, point.y, self.color.clone());
         }
     }
 

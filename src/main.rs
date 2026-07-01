@@ -21,6 +21,12 @@ fn main() {
     );
     triangle.draw(&mut image);
 
+    let line = gs::Line::new(&gs::Point::new(100, 800), &gs::Point::new(900, 800));
+    line.draw(&mut image);
+
+    let circle = gs::Circle::new(gs::Point::new(500, 200), 100);
+    circle.draw(&mut image);
+
     for _ in 1..50 {
         gs::Circle::random(image.width, image.height).draw(&mut image);
     }

@@ -1,5 +1,5 @@
 use super::point::Point;
-use super::traits::Drawable;
+use super::traits::{Displayable, Drawable};
 use rand::Rng;
 use raster::{Color, Image};
 
@@ -75,15 +75,7 @@ impl Circle {
 impl Drawable for Circle {
     fn draw(&self, image: &mut Image) {
         for point in self.midpoint_circle() {
-            if point.x >= 0
-                && point.x < image.width
-                && point.y >= 0
-                && point.y < image.height
-            {
-                image
-                    .set_pixel(point.x, point.y, self.color())
-                    .unwrap();
-            }
+            image.display(point.x, point.y, self.color());
         }
     }
 
