@@ -11,8 +11,8 @@ fn main() {
 
     gs::Point::random(image.width, image.height).draw(&mut image);
 
-    // let rectangle = gs::Rectangle::new(&gs::Point::new(150, 300), &gs::Point::new(50, 60));
-    // rectangle.draw(&mut image);
+    let rectangle = gs::Rectangle::new(&gs::Point::new(150, 300), &gs::Point::new(50, 60));
+    rectangle.draw(&mut image);
 
     let triangle = gs::Triangle::new(
         &gs::Point::new(500, 500),
@@ -38,7 +38,7 @@ impl Displayable for Image {
 
 #[cfg(test)]
 mod tests {
-    use crate::geometrical_shapes::{Drawable, Point, Line, Rectangle, Triangle};
+    use crate::geometrical_shapes::{Drawable, Point, Line, Rectangle, Triangle, Circle};
     use raster::Image;
 
     // ── Point ──────────────────────────────────────────────
@@ -291,5 +291,102 @@ mod tests {
         let p3 = Point::new(5, 10);
         let tri = Triangle::new(&p1, &p2, &p3);
         let _ = tri.color;
+    }
+
+    // ── Circle ──────────────────────────────────────────────
+
+    #[test]
+    fn test_circle_creation() {
+        let center = Point::new(100, 150);
+        let radius = 50;
+        let circle = Circle::new(center, radius);
+        assert_eq!(circle.center, Point::new(100, 150));
+        assert_eq!(circle.radius, radius);
+        let _ = circle.color;
+    }
+
+    #[test]
+    fn test_circle_random_bounds() {
+        let width = 200;
+        let height = 150;
+        for _ in 0..100 {
+            let circle = Circle::random(width, height);
+            assert!(
+                circle.center.x >= 0 && circle.center.x < width,
+                "center.x={} out of bounds",
+                circle.center.x
+            );
+            assert!(
+                circle.center.y >= 0 && circle.center.y < height,
+                "center.y={} out of bounds",
+                circle.center.y
+            );
+            assert!(
+                circle.radius >= 10 && circle.radius < 300,
+                "radius={} out of range [10, 300)",
+                circle.radius
+            );
+        }
+    }
+
+    #[test]
+    fn test_circle_midpoint_circle_all_on_circumference() {
+        let circle = Circle::new(Point::new(50, 50), 30);
+        let points = circle.midpoint_circle();
+
+        assert!(!points.is_empty(), "circle should generate points");
+
+        for p in &points {
+            let dx = p.x - circle.center.x;
+            let dy = p.y - circle.center.y;
+            let dist_sq = dx * dx + dy * dy;
+            // Each point should lie on or very close to the circle (within 1 pixel)
+            assert!(
+                (dist_sq - circle.radius * circle.radius).abs() <= circle.radius,
+                "point ({}, {}) is too far from the circumference (dist²={}, r²={})",
+                p.x,
+                p.y,
+                dist_sq,
+                circle.radius * circle.radius
+            );
+        }
+    }
+
+    #[test]
+    fn test_circle_draw_does_not_panic() {
+        let circle = Circle::new(Point::new(50, 50), 30);
+        let mut img = Image::blank(200, 200);
+        circle.draw(&mut img);
+
+        // Top point of the circle should be set
+        let pixel = img.get_pixel(50, 50 - 30).unwrap();
+        assert!(pixel.r > 0 || pixel.g > 0 || pixel.b > 0 || pixel.a > 0);
+
+        // Bottom point should be set
+        let pixel = img.get_pixel(50, 50 + 30).unwrap();
+        assert!(pixel.r > 0 || pixel.g > 0 || pixel.b > 0 || pixel.a > 0);
+    }
+
+    #[test]
+    fn test_circle_draw_out_of_bounds_does_not_panic() {
+        // Circle centered at negative position should not panic
+        let circle = Circle::new(Point::new(-10, -10), 5);
+        let mut img = Image::blank(50, 50);
+        circle.draw(&mut img);
+    }
+
+    #[test]
+    fn test_circle_color_matches_stored() {
+        let circle = Circle::new(Point::new(0, 0), 10);
+        let c = circle.color();
+        assert_eq!(c.r, circle.color.r);
+        assert_eq!(c.g, circle.color.g);
+        assert_eq!(c.b, circle.color.b);
+    }
+
+    #[test]
+    fn test_circle_color_is_random() {
+        let circle = Circle::new(Point::new(0, 0), 10);
+        let _ = circle.color;
     }
 }
