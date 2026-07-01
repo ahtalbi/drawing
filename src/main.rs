@@ -7,7 +7,7 @@ use raster::{Color, Image};
 fn main() {
     let mut image = Image::blank(1000, 1000);
 
-    // gs::Line::random(image.width, image.height).draw(&mut image);
+    gs::Line::random(image.width, image.height).draw(&mut image);
 
     gs::Point::random(image.width, image.height).draw(&mut image);
 
