@@ -5,5 +5,16 @@ use raster::{Color, Image};
 pub struct Circle {
     pub center: Point,
     pub radius: i32,
-    pub color : Color,
+    pub color: Color,
+}
+
+
+impl Circle {
+    pub fn new(center: Point, radius: i32) -> Self {
+        Self {
+            center,
+            radius,
+            color: Color::white(),
+        }
+    }
 }
