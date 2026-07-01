@@ -1,13 +1,9 @@
-use drawing::shapes::Point;
+use super::point::Point;
+use raster::{Color, Image};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug)]
 pub struct Circle {
     pub center: Point,
     pub radius: i32,
-}
-
-impl Circle {
-    pub fn new(center: &Point, radius: i32) -> Self {
-        Self { center: *center, radius }
-    }
+    pub color : Color,
 }

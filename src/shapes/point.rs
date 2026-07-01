@@ -1,3 +1,7 @@
+use super::traits::Drawable;
+use rand::Rng;
+use raster::{Color, Image};
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Point {
     pub x: i32,
@@ -7,5 +11,23 @@ pub struct Point {
 impl Point {
     pub fn new(x: i32, y: i32) -> Self {
         Self { x, y }
+    }
+
+    pub fn random(width: i32, height: i32) -> Self {
+        let mut rng = rand::thread_rng();
+        Point {
+            x: rng.gen_range(0..width),
+            y: rng.gen_range(0..height),
+        }
+    }
+}
+
+impl Drawable for Point {
+    fn draw(&self, image: &mut Image) {
+        image.set_pixel(self.x, self.y, self.color()).unwrap();
+    }
+
+    fn color(&self) -> Color {
+        Color::white()
     }
 }

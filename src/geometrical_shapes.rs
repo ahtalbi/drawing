@@ -1,3 +1,4 @@
+#[path = "shapes/mod.rs"]
 mod shapes;
 
 pub use shapes::point::Point;
