@@ -1,17 +1,9 @@
-/// this trait drawable is the part that we use t0 draw our shapes and defind the col0r.
-trait Drawable {
-    fn draw(&self) -> {
+mod shapes;
 
-    }
-
-    fn color(&self) -> {
-
-    }
-}
-
-/// we use this trait to defind 0ur display method to use it niceley.
-trait Displayable {
-    fn display(&self) -> {
-
-    }
-}
+pub use shapes::point::Point;
+pub use shapes::line::Line;
+pub use shapes::rectangle::Rectangle;
+pub use shapes::triangle::Triangle;
+pub use shapes::circle::Circle;
+pub use shapes::traits::Drawable;
+pub use shapes::traits::Displayable;
