@@ -28,6 +28,11 @@ impl Drawable for Point {
     }
 
     fn color(&self) -> Color {
-        Color::white()
+        let mut rng = rand::thread_rng();
+        Color::rgb(
+            rng.gen_range(0..=255),
+            rng.gen_range(0..=255),
+            rng.gen_range(0..=255),
+        )
     }
 }
