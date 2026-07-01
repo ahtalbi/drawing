@@ -17,4 +17,14 @@ impl Circle {
             color: Color::white(),
         }
     }
+
+    pub fn random(width: i32, height: i32) -> Self {
+        let mut rng = rand::thread_rng();
+
+        Self {
+            center: Point::random(width, height),
+            radius: rng.gen_range(10..100),
+            color: Color::white(),
+        }
+    }
 }
